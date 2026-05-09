@@ -1,0 +1,33 @@
+[project]
+name = "organizze-cli"
+version = "0.1.0"
+description = "Typer-based CLI for the Organizze personal finance API"
+authors = [
+    {name = "Gabriel Hoff",email = "gabrielhof@gmail.com"}
+]
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "typer (>=0.25.1,<0.26.0)",
+    "rich (>=15.0.0,<16.0.0)",
+    "organizze-api (>=1.0.16,<2.0.0)"
+]
+
+[project.scripts]
+organizze = "organizze_cli.app:main"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=9.0.3,<10.0.0",
+    "pytest-httpserver>=1.1.5,<2.0.0"
+]
+
+[tool.poetry]
+packages = [{include = "organizze_cli", from = "src"}]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
